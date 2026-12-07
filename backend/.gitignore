@@ -1,0 +1,20 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & local databases
+.env
+.env.*
+!.env.example
+*.db
+
+# Testing & tooling caches
+.pytest_cache/
+.coverage
+htmlcov/

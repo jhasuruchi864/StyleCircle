@@ -1,0 +1,1 @@
+"""STYLECIRCLE FastAPI backend package."""
