@@ -53,6 +53,30 @@ export const wardrobeApi = {
     });
   },
 
+  create(payload: {
+    name: string;
+    category: string;
+    primary_color: string;
+    pattern: string;
+    season: string;
+    occasion: string;
+    original_image_url: string;
+    is_favorite?: boolean;
+  }): Promise<BackendWardrobeItem> {
+    return apiRequest<BackendWardrobeItem>('/wardrobe', {
+      method: 'POST',
+      body: payload,
+      authenticated: true,
+    });
+  },
+
+  remove(itemId: string): Promise<void> {
+    return apiRequest<void>(`/wardrobe/${itemId}`, {
+      method: 'DELETE',
+      authenticated: true,
+    });
+  },
+
   mixMatch(payload: MixMatchApiRequest): Promise<MixMatchApiRecommendation[]> {
     return apiRequest<MixMatchApiRecommendation[]>('/ai/mix-match', {
       method: 'POST',
