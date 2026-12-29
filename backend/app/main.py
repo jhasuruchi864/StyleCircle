@@ -6,7 +6,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import get_settings
 from app.core.database import verify_database_connection
 from app.modules.auth.router import router as auth_router
+from app.modules.communities.router import router as communities_router
+from app.modules.engagement.router import router as engagement_router
 from app.modules.outfits.router import ai_router, outfits_router
+from app.modules.social.router import router as social_router
 from app.modules.users.router import router as users_router
 from app.modules.wardrobe.router import media_router, router as wardrobe_router
 
@@ -85,6 +88,9 @@ def create_app() -> FastAPI:
     application.include_router(media_router, prefix=settings.api_v1_prefix)
     application.include_router(ai_router, prefix=settings.api_v1_prefix)
     application.include_router(outfits_router, prefix=settings.api_v1_prefix)
+    application.include_router(social_router, prefix=settings.api_v1_prefix)
+    application.include_router(communities_router, prefix=settings.api_v1_prefix)
+    application.include_router(engagement_router, prefix=settings.api_v1_prefix)
 
     return application
 

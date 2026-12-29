@@ -31,6 +31,9 @@ import type {
   StyleChallenge,
   UserSettingsState,
 } from '@/packages/shared/src/types/social';
+import { useAuth } from '@/context/AuthContext';
+import { socialApi } from '@/services/api/social';
+import { wardrobeApi } from '@/services/api/wardrobe';
 import type {
   OutfitCombination,
   OutfitSlot,
@@ -238,7 +241,24 @@ export function StyleCircleStoreProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { user } = useAuth();
   const [state, setState] = useState<PersistedState>(() => readPersistedState());
+
+  useEffect(() => {
+    if (user) {
+      setState((prev) => ({
+        ...prev,
+        profile: {
+          ...prev.profile,
+          fullName: user.full_name,
+          username: user.username,
+          bio: user.bio ?? prev.profile.bio,
+          interests:
+            user.interests.length > 0 ? user.interests : prev.profile.interests,
+        },
+      }));
+    }
+  }, [user]);
 
   useEffect(() => {
     writePersistedState(state);
@@ -542,9 +562,21 @@ export function StyleCircleStoreProvider({
         ...prev,
         posts: [created, ...prev.posts],
       }));
+      if (user) {
+        socialApi
+          .createPost({
+            caption: created.caption,
+            category: created.category,
+            occasion: created.occasion,
+            hashtags: created.hashtags,
+            visibility: created.visibility,
+            allow_comments: created.allowComments,
+          })
+          .catch(() => {});
+      }
       return created;
     },
-    [state.profile, state.creators],
+    [state.profile, state.creators, user],
   );
 
   const updatePostCaption = useCallback(
@@ -571,9 +603,23 @@ export function StyleCircleStoreProvider({
         ...prev,
         wardrobeItems: [item, ...prev.wardrobeItems],
       }));
+      if (user && item.imageUris[0] && item.imageUris[0].length < 950) {
+        wardrobeApi
+          .create({
+            name: item.name,
+            category: item.category,
+            primary_color: item.color,
+            pattern: item.pattern,
+            season: item.season,
+            occasion: item.occasion,
+            original_image_url: item.imageUris[0],
+            is_favorite: item.isFavorite,
+          })
+          .catch(() => {});
+      }
       return item;
     },
-    [],
+    [user],
   );
 
   const updateWardrobeItem = useCallback(

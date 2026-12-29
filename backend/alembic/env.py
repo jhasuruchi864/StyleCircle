@@ -8,7 +8,25 @@ from app.core.database import Base
 
 # Import all ORM models so Alembic metadata includes every table
 from app.modules.auth.models import PasswordResetToken, RefreshToken  # noqa: F401
+from app.modules.communities.models import (  # noqa: F401
+    Community,
+    CommunityDiscussion,
+    CommunityMember,
+)
+from app.modules.engagement.models import (  # noqa: F401
+    Conversation,
+    ConversationParticipant,
+    Message,
+    Notification,
+)
 from app.modules.outfits.models import Outfit, OutfitItem  # noqa: F401
+from app.modules.social.models import (  # noqa: F401
+    Post,
+    PostComment,
+    PostLike,
+    SavedPost,
+    UserFollow,
+)
 from app.modules.users.models import User, UserInterest  # noqa: F401
 from app.modules.wardrobe.models import WardrobeItem  # noqa: F401
 

@@ -1,4 +1,4 @@
-git remote add origin https://github.com/jhasuruchi864/StyleCircle.gitimport React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ResponsiveAppShell } from '@/components/layout/ResponsiveAppShell';
