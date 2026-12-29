@@ -159,6 +159,39 @@ export default function AiStudioScreen() {
         </Text>
       </View>
 
+      {/* Virtual Dress Try-On Model */}
+      <View style={styles.tryOnCard}>
+        <View style={styles.tryOnHeader}>
+          <View style={styles.tryOnHeaderText}>
+            <Text style={styles.sectionTitle}>Virtual Dress Try-On Model</Text>
+            <Text style={styles.noticeText}>
+              Default 3D Style Avatar ready for outfit layering & lookbook previews.
+            </Text>
+          </View>
+          <BadgePill label="Avatar Ready" tone="champagne" />
+        </View>
+        <View style={styles.tryOnBody}>
+          <Image
+            source={require('@/assets/images/tryon-avatar.jpg')}
+            style={styles.tryOnAvatarImg}
+            resizeMode="contain"
+          />
+          {startingItem ? (
+            <View style={styles.tryOnGarmentBox}>
+              <Text style={styles.tryOnGarmentLabel}>Selected Piece</Text>
+              <Image
+                source={{ uri: startingItem.imageUris[0] }}
+                style={styles.tryOnGarmentImg}
+                resizeMode="cover"
+              />
+              <Text style={styles.tryOnGarmentName} numberOfLines={1}>
+                {startingItem.name}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+      </View>
+
       {wardrobeItems.length === 0 ? (
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>Your Wardrobe Is Empty</Text>
@@ -928,5 +961,62 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: Colors.champagne,
     paddingHorizontal: Spacing.sm,
+  },
+  tryOnCard: {
+    backgroundColor: Colors.white,
+    borderRadius: Radii.xl,
+    borderWidth: 1,
+    borderColor: Colors.blushBorder,
+    padding: Spacing.md,
+    marginBottom: Spacing.md,
+    ...Shadows.card,
+  },
+  tryOnHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: Spacing.sm,
+    marginBottom: Spacing.sm,
+  },
+  tryOnHeaderText: {
+    flex: 1,
+  },
+  tryOnBody: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    backgroundColor: Colors.warmIvory,
+    borderRadius: Radii.lg,
+    padding: Spacing.sm,
+  },
+  tryOnAvatarImg: {
+    width: 140,
+    height: 190,
+    borderRadius: Radii.md,
+    backgroundColor: Colors.white,
+  },
+  tryOnGarmentBox: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 6,
+  },
+  tryOnGarmentLabel: {
+    fontFamily: Typography.sansMediumFamily,
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.charcoalMuted,
+  },
+  tryOnGarmentImg: {
+    width: 96,
+    height: 96,
+    borderRadius: Radii.md,
+    borderWidth: 1,
+    borderColor: Colors.blushBorder,
+  },
+  tryOnGarmentName: {
+    fontFamily: Typography.sansMediumFamily,
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.deepCharcoal,
   },
 });
